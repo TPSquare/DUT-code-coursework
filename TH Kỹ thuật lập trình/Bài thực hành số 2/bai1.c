@@ -1,18 +1,23 @@
 #include <math.h>
 #include <stdio.h>
 
-int main() {
-  double x, lt, res = 0;
-  long long n = 2, gt = 1, dau = 1;
-  scanf("%lf", &x);
-  lt = x;
-  while (fabs(lt / gt) >= 1e-6) {
-    res += dau * lt / gt;
-    lt *= x * x;
-    gt *= n * (n + 1);
+double my_sin(double x) {
+  x = fmod(x, 2 * M_PI);
+  double thuong = x, res = 0;
+  long long n = 2;
+  while (fabs(thuong) >= 1e-6) {
+    res += thuong;
+    thuong *= -x * x / (n * (n + 1));
     n += 2;
-    dau *= -1;
   }
-  printf("%.3lf", res);
+  return res;
+}
+
+int main() {
+  double x;
+  scanf("%lf", &x);
+  x *= M_PI / 180;
+  printf("%.5lf\n", my_sin(x));
+  printf("%.5lf\n", sin(x));
   return 0;
 }

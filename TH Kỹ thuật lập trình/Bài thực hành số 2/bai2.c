@@ -1,17 +1,23 @@
 #include <math.h>
 #include <stdio.h>
 
-int main() {
-  double x, lt = 1, res = 0;
-  long long n = 1, gt = 1, dau = 1;
-  scanf("%lf", &x);
-  while (fabs(lt / gt) >= 1e-6) {
-    res += dau * lt / gt;
-    lt *= x * x;
-    gt *= n * (n + 1);
+double my_cos(double x) {
+  x = fmod(x, 2 * M_PI);
+  double thuong = 1, res = 0;
+  long long n = 1;
+  while (fabs(thuong) >= 1e-6) {
+    res += thuong;
+    thuong *= -x * x / (n * (n + 1));
     n += 2;
-    dau *= -1;
   }
-  printf("%.3lf", res);
+  return res;
+}
+
+int main() {
+  double x;
+  scanf("%lf", &x);
+  x *= M_PI / 180;
+  printf("%.5lf\n", my_cos(x));
+  printf("%.5lf", cos(x));
   return 0;
 }
