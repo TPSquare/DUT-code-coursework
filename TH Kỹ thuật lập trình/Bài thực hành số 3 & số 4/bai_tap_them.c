@@ -144,16 +144,25 @@ void tong_so_am() {
 char* doi_co_so(int x, int coso) {
   if (x == 0) return "0";
   static char res[99];
+  int indexes[99];
   int len = 0, i;
   int so_am = x < 0;
   if (so_am) x = -x;
   while (x > 0) {
-    res[len++] = digits[x % coso];
+    indexes[len++] = x % coso;
     x /= coso;
   }
-  if (so_am) res[len++] = '-';
+  if (so_am) {
+    indexes[len++] = 0;
+    for (i = 0; i < len; i++) indexes[i] = coso - 1 - indexes[i];
+    for (i = 0; i < len; i++) {
+      if (++indexes[i] < coso) break;
+      indexes[i] %= coso;
+    }
+    if (i == len) indexes[len++] = 1;
+  }
+  for (i = 0; i < len; i++) res[i] = digits[indexes[len - i - 1]];
   res[len] = '\0';
-  for (i = 0; i < len / 2; i++) swap_char(&res[i], &res[len - i - 1]);
   return res;
 }
 
