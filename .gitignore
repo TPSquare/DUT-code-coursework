@@ -1,5 +1,7 @@
 *.exe
 *.o
+*.ans
+
 tempCodeRunnerFile.*
 tempCodeRunnerFile
 tmp.*
